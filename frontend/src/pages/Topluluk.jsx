@@ -1110,152 +1110,114 @@ const Topluluk = () => {
           </Link>
         )}
 
-        {/* Hero Header */}
+        {/* Hero Header - MODERN & MINIMAL */}
         {!activeTab && (
-          <div className="relative mb-16">
+          <div className="relative mb-12">
             <div className="text-center">
-              {/* Animated Icon */}
-              <div className="relative inline-block mb-8">
-                <div className="absolute inset-0 bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500 rounded-3xl blur-2xl opacity-50 animate-pulse" />
-                <div className="relative flex items-center justify-center w-24 h-24 bg-gradient-to-br from-violet-500 via-purple-600 to-fuchsia-600 rounded-3xl shadow-2xl shadow-violet-500/50 transform hover:scale-110 transition-all duration-500">
-                  <Sparkles className="w-12 h-12 text-white animate-pulse" />
+              {/* Simple Icon */}
+              <div className="relative inline-block mb-6">
+                <div className="flex items-center justify-center w-16 h-16 bg-gradient-to-br from-violet-500 to-purple-600 rounded-2xl shadow-lg">
+                  <Sparkles className="w-8 h-8 text-white" />
                 </div>
               </div>
               
-              {/* Title */}
-              <h1 className="text-5xl md:text-7xl font-black mb-6 leading-tight">
-                <span className="bg-gradient-to-r from-violet-400 via-purple-400 to-fuchsia-400 bg-clip-text text-transparent drop-shadow-2xl">
+              {/* Title - Compact */}
+              <h1 className="text-3xl md:text-4xl font-bold mb-3">
+                <span className="bg-gradient-to-r from-violet-400 via-purple-400 to-fuchsia-400 bg-clip-text text-transparent">
                   FED:V Topluluk
                 </span>
               </h1>
               
-              {/* Subtitle */}
-              <p className="text-gray-400 text-xl md:text-2xl max-w-3xl mx-auto leading-relaxed mb-8">
-                Los Santos'un kalbinde keşfedilmeyi bekleyen sırlar, bilgiler ve etkinlikler
+              {/* Subtitle - Minimal */}
+              <p className="text-gray-400 text-base max-w-2xl mx-auto mb-6">
+                Keşfedilmeyi bekleyen sırlar, bilgiler ve etkinlikler
               </p>
 
-              {/* Stats Bar */}
-              <div className="flex flex-wrap items-center justify-center gap-6 md:gap-12">
-                <div className="flex items-center gap-3 px-6 py-3 bg-indigo-500/10 border border-indigo-500/30 rounded-2xl backdrop-blur-sm hover:bg-indigo-500/20 transition-all">
-                  <GraduationCap className="w-6 h-6 text-indigo-400" />
-                  <div className="text-left">
-                    <p className="text-indigo-400 text-sm font-medium">Üniversite</p>
-                    <p className="text-white text-lg font-bold">{universityIcerikler.length} Ders</p>
-                  </div>
+              {/* Stats Bar - Compact */}
+              <div className="flex items-center justify-center gap-4">
+                <div className="flex items-center gap-2 px-4 py-2 bg-indigo-500/10 border border-indigo-500/20 rounded-xl">
+                  <GraduationCap className="w-4 h-4 text-indigo-400" />
+                  <span className="text-white text-sm font-semibold">{universityIcerikler.length} Ders</span>
                 </div>
-                <div className="flex items-center gap-3 px-6 py-3 bg-red-500/10 border border-red-500/30 rounded-2xl backdrop-blur-sm hover:bg-red-500/20 transition-all">
-                  <Skull className="w-6 h-6 text-red-400" />
-                  <div className="text-left">
-                    <p className="text-red-400 text-sm font-medium">Illegal</p>
-                    <p className="text-white text-lg font-bold">{illegalIpuclari.length} İpucu</p>
-                  </div>
+                <div className="flex items-center gap-2 px-4 py-2 bg-red-500/10 border border-red-500/20 rounded-xl">
+                  <Skull className="w-4 h-4 text-red-400" />
+                  <span className="text-white text-sm font-semibold">{illegalIpuclari.length} İpucu</span>
                 </div>
-                <div className="flex items-center gap-3 px-6 py-3 bg-cyan-500/10 border border-cyan-500/30 rounded-2xl backdrop-blur-sm hover:bg-cyan-500/20 transition-all">
-                  <CalendarDays className="w-6 h-6 text-cyan-400" />
-                  <div className="text-left">
-                    <p className="text-cyan-400 text-sm font-medium">Etkinlik</p>
-                    <p className="text-white text-lg font-bold">{etkinlikler.length} Takvim</p>
-                  </div>
+                <div className="flex items-center gap-2 px-4 py-2 bg-cyan-500/10 border border-cyan-500/20 rounded-xl">
+                  <CalendarDays className="w-4 h-4 text-cyan-400" />
+                  <span className="text-white text-sm font-semibold">{etkinlikler.length} Takvim</span>
                 </div>
               </div>
             </div>
           </div>
         )}
 
-        {/* ==================== KATEGORİ KARTLARI - MODERN TASARIM ==================== */}
+        {/* ==================== KATEGORİ KARTLARI - MODERN & SADE ==================== */}
         {!activeTab && (
-          <div className="space-y-8">
-            {/* Los Santos University - Premium Card */}
+          <div className="space-y-6">
+            {/* Los Santos University - Clean Card */}
             <div
               onClick={() => setActiveTab(oneCikanKategori.id)}
-              className="group relative overflow-hidden rounded-3xl cursor-pointer transition-all duration-700 hover:scale-[1.02]"
+              className="group relative overflow-hidden rounded-2xl cursor-pointer transition-all duration-500 hover:scale-[1.01] border border-indigo-500/20 hover:border-indigo-500/40 bg-gradient-to-br from-indigo-950/30 to-purple-950/30 backdrop-blur-sm"
               data-testid="university-card"
             >
-              {/* Background */}
-              <div className="absolute inset-0">
-                <img 
-                  src={oneCikanKategori.resim} 
-                  alt={oneCikanKategori.baslik}
-                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-br from-indigo-950/95 via-blue-900/90 to-purple-950/95" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
-                
-                {/* Animated Glow */}
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
-                  <div className="absolute top-0 left-1/4 w-96 h-96 bg-indigo-500/30 rounded-full blur-3xl animate-pulse" />
-                  <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-blue-500/20 rounded-full blur-3xl animate-pulse" />
-                </div>
-              </div>
-
               {/* Content */}
-              <div className="relative p-10 md:p-14">
-                <div className="max-w-6xl mx-auto">
-                  <div className="grid md:grid-cols-2 gap-10 items-center">
-                    {/* Left Content */}
-                    <div>
-                      <div className="flex items-center gap-3 mb-6">
-                        <div className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-500 rounded-full shadow-lg shadow-indigo-500/50">
-                          <Zap className="w-4 h-4 text-white animate-pulse" />
-                          <span className="text-white text-sm font-bold tracking-wider">ÖZEL</span>
-                        </div>
-                        <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 rounded-full shadow-lg">
-                          <Star className="w-4 h-4 text-white" fill="white" />
-                          <span className="text-white text-sm font-bold">YENİ</span>
-                        </div>
+              <div className="relative p-8">
+                <div className="flex flex-col md:flex-row items-center gap-8">
+                  {/* Left - Icon & Badge */}
+                  <div className="flex-shrink-0">
+                    <div className="relative">
+                      <div className="w-24 h-24 bg-gradient-to-br from-indigo-500 to-blue-600 rounded-2xl flex items-center justify-center shadow-xl">
+                        <GraduationCap className="w-12 h-12 text-white" />
                       </div>
-                      
-                      <h2 className="text-4xl md:text-5xl font-black text-white mb-6 leading-tight">
-                        {oneCikanKategori.baslik}
-                      </h2>
-                      
-                      <p className="text-gray-300 text-lg leading-relaxed mb-8">
-                        {oneCikanKategori.aciklama}
-                      </p>
-
-                      {/* Features */}
-                      <div className="grid grid-cols-2 gap-4 mb-8">
-                        <div className="flex items-center gap-3 px-4 py-3 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20">
-                          <School className="w-5 h-5 text-indigo-400" />
-                          <div>
-                            <p className="text-white text-sm font-bold">5 Bölüm</p>
-                            <p className="text-gray-400 text-xs">Eğitim</p>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-3 px-4 py-3 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20">
-                          <BookMarked className="w-5 h-5 text-indigo-400" />
-                          <div>
-                            <p className="text-white text-sm font-bold">{universityIcerikler.length} Ders</p>
-                            <p className="text-gray-400 text-xs">Müfredat</p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <button className="flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-indigo-600 to-blue-600 rounded-2xl text-white font-bold shadow-2xl shadow-indigo-500/50 group-hover:shadow-indigo-500/80 group-hover:scale-105 transition-all duration-300">
-                        <span className="text-lg">Keşfet</span>
-                        <ArrowRight className="w-6 h-6 group-hover:translate-x-2 transition-transform duration-300" />
-                      </button>
-                    </div>
-
-                    {/* Right Icon */}
-                    <div className="hidden md:flex items-center justify-center">
-                      <div className="relative">
-                        <div className="absolute inset-0 bg-gradient-to-r from-indigo-500 to-blue-500 rounded-full blur-3xl opacity-50 group-hover:opacity-70 transition-opacity" />
-                        <div className="relative w-64 h-64 bg-gradient-to-br from-indigo-500 to-blue-600 rounded-full flex items-center justify-center shadow-2xl transform group-hover:rotate-12 transition-transform duration-700">
-                          <GraduationCap className="w-32 h-32 text-white" />
-                        </div>
+                      {/* Badge */}
+                      <div className="absolute -top-2 -right-2 px-3 py-1 bg-yellow-500 rounded-full shadow-lg">
+                        <span className="text-black text-xs font-bold">YENİ</span>
                       </div>
                     </div>
                   </div>
+
+                  {/* Center - Content */}
+                  <div className="flex-1 text-center md:text-left">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 bg-indigo-500/20 border border-indigo-500/30 rounded-full mb-3">
+                      <Zap className="w-3 h-3 text-indigo-400" />
+                      <span className="text-indigo-300 text-xs font-bold uppercase">Öne Çıkan</span>
+                    </div>
+                    
+                    <h2 className="text-3xl font-bold text-white mb-2">
+                      {oneCikanKategori.baslik}
+                    </h2>
+                    
+                    <p className="text-gray-400 text-sm mb-4 max-w-2xl">
+                      {oneCikanKategori.aciklama}
+                    </p>
+
+                    {/* Stats */}
+                    <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
+                      <div className="flex items-center gap-2 px-3 py-1.5 bg-white/5 rounded-lg">
+                        <School className="w-4 h-4 text-indigo-400" />
+                        <span className="text-white text-xs font-semibold">5 Bölüm</span>
+                      </div>
+                      <div className="flex items-center gap-2 px-3 py-1.5 bg-white/5 rounded-lg">
+                        <BookMarked className="w-4 h-4 text-indigo-400" />
+                        <span className="text-white text-xs font-semibold">{universityIcerikler.length} Ders</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Right - CTA */}
+                  <div className="flex-shrink-0">
+                    <button className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-indigo-600 to-blue-600 rounded-xl text-white font-semibold shadow-lg hover:shadow-indigo-500/50 group-hover:scale-105 transition-all">
+                      <span>Keşfet</span>
+                      <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                    </button>
+                  </div>
                 </div>
               </div>
-
-              {/* Border Glow */}
-              <div className="absolute inset-0 rounded-3xl border-2 border-indigo-500/0 group-hover:border-indigo-500/50 transition-all duration-700" />
             </div>
 
-            {/* Other Categories - Enhanced 2-Column Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {/* Other Categories - Clean 2-Column Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {kategoriler.map((kategori) => {
                 const IconComponent = kategori.icon;
                 const isIllegal = kategori.id === 'illegal';
@@ -1266,84 +1228,57 @@ const Topluluk = () => {
                     key={kategori.id}
                     onClick={() => setActiveTab(kategori.id)}
                     data-testid={`${kategori.id}-card`}
-                    className="group relative overflow-hidden rounded-3xl cursor-pointer transition-all duration-700 hover:scale-[1.03] hover:shadow-2xl"
+                    className={`group relative overflow-hidden rounded-2xl cursor-pointer transition-all duration-500 hover:scale-[1.02] border ${kategori.borderRenk.replace('border-', 'border-').replace('/50', '/20')} hover:${kategori.borderRenk} bg-gradient-to-br ${kategori.bgRenk.replace('/80', '/30')} backdrop-blur-sm`}
                   >
-                    {/* Background */}
-                    <div className="absolute inset-0">
-                      <img 
-                        src={kategori.resim} 
-                        alt={kategori.baslik}
-                        className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 brightness-75"
-                      />
-                      <div className={`absolute inset-0 bg-gradient-to-br ${kategori.bgRenk}`} />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
-                    </div>
-
                     {/* Content */}
-                    <div className="relative p-8 md:p-10 min-h-[400px] flex flex-col justify-between">
-                      {/* Top Badge */}
-                      <div className="flex items-start justify-between mb-6">
-                        <div className={`inline-flex items-center gap-2 px-4 py-2 ${kategori.etiketRenk} rounded-full shadow-lg`}>
-                          <span className="text-white text-sm font-bold tracking-wider">{kategori.etiket}</span>
-                        </div>
-                        <div className={`w-16 h-16 bg-gradient-to-br ${kategori.renk} rounded-2xl flex items-center justify-center shadow-xl ${kategori.glowRenk} transform group-hover:rotate-12 group-hover:scale-110 transition-all duration-500`}>
+                    <div className="relative p-6">
+                      <div className="flex items-start gap-4">
+                        {/* Icon */}
+                        <div className={`flex-shrink-0 w-16 h-16 bg-gradient-to-br ${kategori.renk} rounded-xl flex items-center justify-center shadow-lg`}>
                           <IconComponent className="w-8 h-8 text-white" />
                         </div>
-                      </div>
 
-                      {/* Middle Content */}
-                      <div className="flex-1">
-                        <h3 className="text-3xl md:text-4xl font-black text-white mb-4 group-hover:translate-x-2 transition-transform duration-300">
-                          {kategori.baslik}
-                        </h3>
-                        <p className="text-gray-300 text-base leading-relaxed mb-6">
-                          {kategori.aciklama}
-                        </p>
-
-                        {/* Stats */}
-                        <div className="flex flex-wrap items-center gap-4 mb-6">
-                          <div className="flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20">
-                            <Star className="w-4 h-4 text-yellow-400" />
-                            <span className="text-white text-sm font-bold">{kategori.adet} İçerik</span>
+                        {/* Content */}
+                        <div className="flex-1">
+                          <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 ${kategori.etiketRenk} rounded-full mb-2`}>
+                            <span className="text-white text-xs font-bold">{kategori.etiket}</span>
                           </div>
-                          {isIllegal && (
-                            <div className="flex items-center gap-2 px-4 py-2 bg-red-500/20 backdrop-blur-sm rounded-xl border border-red-500/30">
-                              <Lock className="w-4 h-4 text-red-400" />
-                              <span className="text-red-300 text-sm font-bold">Gizli</span>
+                          
+                          <h3 className="text-2xl font-bold text-white mb-2">
+                            {kategori.baslik}
+                          </h3>
+                          
+                          <p className="text-gray-400 text-sm mb-3">
+                            {kategori.aciklama}
+                          </p>
+
+                          {/* Footer */}
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                              <Star className="w-4 h-4 text-yellow-400" />
+                              <span className="text-gray-300 text-xs font-semibold">{kategori.adet} İçerik</span>
+                              {isIllegal && (
+                                <div className="flex items-center gap-1 px-2 py-0.5 bg-red-500/20 rounded-full ml-2">
+                                  <Lock className="w-3 h-3 text-red-400" />
+                                  <span className="text-red-300 text-xs font-bold">Gizli</span>
+                                </div>
+                              )}
+                              {isEvent && (
+                                <div className="flex items-center gap-1 px-2 py-0.5 bg-cyan-500/20 rounded-full ml-2">
+                                  <Trophy className="w-3 h-3 text-cyan-400" />
+                                  <span className="text-cyan-300 text-xs font-bold">Ödül</span>
+                                </div>
+                              )}
                             </div>
-                          )}
-                          {isEvent && (
-                            <div className="flex items-center gap-2 px-4 py-2 bg-cyan-500/20 backdrop-blur-sm rounded-xl border border-cyan-500/30">
-                              <Trophy className="w-4 h-4 text-cyan-400" />
-                              <span className="text-cyan-300 text-sm font-bold">Ödüllü</span>
-                            </div>
-                          )}
+                            
+                            <ArrowRight className={`w-5 h-5 ${kategori.renk.includes('red') ? 'text-red-400' : 'text-cyan-400'} group-hover:translate-x-1 transition-transform`} />
+                          </div>
                         </div>
                       </div>
-
-                      {/* Bottom CTA */}
-                      <div className={`flex items-center gap-3 px-6 py-4 bg-gradient-to-r ${kategori.renk} rounded-2xl text-white font-bold shadow-xl ${kategori.glowRenk} group-hover:shadow-2xl group-hover:scale-105 transition-all duration-300`}>
-                        <span className="flex-1 text-lg">Keşfet</span>
-                        <ArrowRight className="w-6 h-6 group-hover:translate-x-2 transition-transform" />
-                      </div>
                     </div>
-
-                    {/* Hover Border */}
-                    <div className={`absolute inset-0 rounded-3xl border-2 ${kategori.borderRenk} opacity-0 group-hover:opacity-100 transition-opacity duration-700`} />
                   </div>
                 );
               })}
-            </div>
-
-            {/* Bottom Info Card */}
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-violet-950/50 to-purple-950/50 border border-violet-500/20 backdrop-blur-sm">
-              <div className="p-8 md:p-10 text-center">
-                <Sparkles className="w-12 h-12 text-violet-400 mx-auto mb-4" />
-                <h3 className="text-2xl font-bold text-white mb-3">Daha Fazlası Çok Yakında!</h3>
-                <p className="text-gray-400 max-w-2xl mx-auto">
-                  Topluluk için sürekli yeni içerikler ve etkinlikler ekliyoruz. Discord'dan takip etmeyi unutmayın!
-                </p>
-              </div>
             </div>
           </div>
         )}
