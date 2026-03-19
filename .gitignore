@@ -86,3 +86,4 @@ android-sdk/ -e
 *.env
 *.env.*
 fedvhardlife/.git/objects/pack/pack-bfecce2a0967c9c6b3641e0eb0f970a409fdc6e9.pack
+frontend/node_modules/.cache/default-development/0.pack
