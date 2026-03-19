@@ -1155,12 +1155,23 @@ const Topluluk = () => {
         {/* ==================== KATEGORİ KARTLARI - MODERN & SADE ==================== */}
         {!activeTab && (
           <div className="space-y-6">
-            {/* Los Santos University - Clean Card */}
+            {/* Los Santos University - Clean Card with Image */}
             <div
               onClick={() => setActiveTab(oneCikanKategori.id)}
-              className="group relative overflow-hidden rounded-2xl cursor-pointer transition-all duration-500 hover:scale-[1.01] border border-indigo-500/20 hover:border-indigo-500/40 bg-gradient-to-br from-indigo-950/30 to-purple-950/30 backdrop-blur-sm"
+              className="group relative overflow-hidden rounded-2xl cursor-pointer transition-all duration-500 hover:scale-[1.01] border border-indigo-500/20 hover:border-indigo-500/40"
               data-testid="university-card"
             >
+              {/* Background Image */}
+              <div className="absolute inset-0">
+                <img 
+                  src={oneCikanKategori.resim} 
+                  alt={oneCikanKategori.baslik}
+                  className="w-full h-full object-cover brightness-50 group-hover:brightness-[0.6] group-hover:scale-105 transition-all duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-br from-indigo-950/80 via-blue-900/70 to-purple-950/80" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+              </div>
+
               {/* Content */}
               <div className="relative p-8">
                 <div className="flex flex-col md:flex-row items-center gap-8">
@@ -1179,27 +1190,27 @@ const Topluluk = () => {
 
                   {/* Center - Content */}
                   <div className="flex-1 text-center md:text-left">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 bg-indigo-500/20 border border-indigo-500/30 rounded-full mb-3">
-                      <Zap className="w-3 h-3 text-indigo-400" />
-                      <span className="text-indigo-300 text-xs font-bold uppercase">Öne Çıkan</span>
+                    <div className="inline-flex items-center gap-2 px-3 py-1 bg-indigo-500/30 border border-indigo-500/40 rounded-full mb-3 backdrop-blur-sm">
+                      <Zap className="w-3 h-3 text-indigo-300" />
+                      <span className="text-indigo-200 text-xs font-bold uppercase">Öne Çıkan</span>
                     </div>
                     
-                    <h2 className="text-3xl font-bold text-white mb-2">
+                    <h2 className="text-3xl font-bold text-white mb-2 drop-shadow-lg">
                       {oneCikanKategori.baslik}
                     </h2>
                     
-                    <p className="text-gray-400 text-sm mb-4 max-w-2xl">
+                    <p className="text-gray-300 text-sm mb-4 max-w-2xl drop-shadow">
                       {oneCikanKategori.aciklama}
                     </p>
 
                     {/* Stats */}
                     <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
-                      <div className="flex items-center gap-2 px-3 py-1.5 bg-white/5 rounded-lg">
-                        <School className="w-4 h-4 text-indigo-400" />
+                      <div className="flex items-center gap-2 px-3 py-1.5 bg-black/40 backdrop-blur-sm rounded-lg border border-white/10">
+                        <School className="w-4 h-4 text-indigo-300" />
                         <span className="text-white text-xs font-semibold">5 Bölüm</span>
                       </div>
-                      <div className="flex items-center gap-2 px-3 py-1.5 bg-white/5 rounded-lg">
-                        <BookMarked className="w-4 h-4 text-indigo-400" />
+                      <div className="flex items-center gap-2 px-3 py-1.5 bg-black/40 backdrop-blur-sm rounded-lg border border-white/10">
+                        <BookMarked className="w-4 h-4 text-indigo-300" />
                         <span className="text-white text-xs font-semibold">{universityIcerikler.length} Ders</span>
                       </div>
                     </div>
@@ -1216,7 +1227,7 @@ const Topluluk = () => {
               </div>
             </div>
 
-            {/* Other Categories - Clean 2-Column Grid */}
+            {/* Other Categories - Clean 2-Column Grid with Images */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {kategoriler.map((kategori) => {
                 const IconComponent = kategori.icon;
@@ -1228,8 +1239,19 @@ const Topluluk = () => {
                     key={kategori.id}
                     onClick={() => setActiveTab(kategori.id)}
                     data-testid={`${kategori.id}-card`}
-                    className={`group relative overflow-hidden rounded-2xl cursor-pointer transition-all duration-500 hover:scale-[1.02] border ${kategori.borderRenk.replace('border-', 'border-').replace('/50', '/20')} hover:${kategori.borderRenk} bg-gradient-to-br ${kategori.bgRenk.replace('/80', '/30')} backdrop-blur-sm`}
+                    className={`group relative overflow-hidden rounded-2xl cursor-pointer transition-all duration-500 hover:scale-[1.02] border ${kategori.borderRenk.replace('/50', '/20')} hover:${kategori.borderRenk.replace('/50', '/40')}`}
                   >
+                    {/* Background Image */}
+                    <div className="absolute inset-0">
+                      <img 
+                        src={kategori.resim} 
+                        alt={kategori.baslik}
+                        className="w-full h-full object-cover brightness-50 group-hover:brightness-[0.6] group-hover:scale-105 transition-all duration-700"
+                      />
+                      <div className={`absolute inset-0 bg-gradient-to-br ${kategori.bgRenk.replace('/80', '/70')}`} />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                    </div>
+
                     {/* Content */}
                     <div className="relative p-6">
                       <div className="flex items-start gap-4">
@@ -1244,11 +1266,11 @@ const Topluluk = () => {
                             <span className="text-white text-xs font-bold">{kategori.etiket}</span>
                           </div>
                           
-                          <h3 className="text-2xl font-bold text-white mb-2">
+                          <h3 className="text-2xl font-bold text-white mb-2 drop-shadow-lg">
                             {kategori.baslik}
                           </h3>
                           
-                          <p className="text-gray-400 text-sm mb-3">
+                          <p className="text-gray-300 text-sm mb-3 drop-shadow">
                             {kategori.aciklama}
                           </p>
 
@@ -1256,17 +1278,17 @@ const Topluluk = () => {
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
                               <Star className="w-4 h-4 text-yellow-400" />
-                              <span className="text-gray-300 text-xs font-semibold">{kategori.adet} İçerik</span>
+                              <span className="text-gray-200 text-xs font-semibold">{kategori.adet} İçerik</span>
                               {isIllegal && (
-                                <div className="flex items-center gap-1 px-2 py-0.5 bg-red-500/20 rounded-full ml-2">
-                                  <Lock className="w-3 h-3 text-red-400" />
-                                  <span className="text-red-300 text-xs font-bold">Gizli</span>
+                                <div className="flex items-center gap-1 px-2 py-0.5 bg-red-500/30 backdrop-blur-sm rounded-full ml-2 border border-red-400/30">
+                                  <Lock className="w-3 h-3 text-red-300" />
+                                  <span className="text-red-200 text-xs font-bold">Gizli</span>
                                 </div>
                               )}
                               {isEvent && (
-                                <div className="flex items-center gap-1 px-2 py-0.5 bg-cyan-500/20 rounded-full ml-2">
-                                  <Trophy className="w-3 h-3 text-cyan-400" />
-                                  <span className="text-cyan-300 text-xs font-bold">Ödül</span>
+                                <div className="flex items-center gap-1 px-2 py-0.5 bg-cyan-500/30 backdrop-blur-sm rounded-full ml-2 border border-cyan-400/30">
+                                  <Trophy className="w-3 h-3 text-cyan-300" />
+                                  <span className="text-cyan-200 text-xs font-bold">Ödül</span>
                                 </div>
                               )}
                             </div>
