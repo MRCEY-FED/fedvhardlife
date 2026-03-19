@@ -1,6 +1,7 @@
 import React from "react";
 import "./App.css";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { HelmetProvider } from 'react-helmet-async';
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -45,9 +46,10 @@ import DOJCezaKanunu from "./pages/DOJCezaKanunu";
 
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Navbar />
+    <HelmetProvider>
+      <div className="App">
+        <BrowserRouter>
+          <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/roster" element={<Roster />} />
@@ -94,6 +96,7 @@ function App() {
         <Footer />
       </BrowserRouter>
     </div>
+    </HelmetProvider>
   );
 }
 

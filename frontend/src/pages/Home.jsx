@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { journeyData, galleryImages, adminTeam, faqData } from '../mockData';
 import { Youtube, Twitter, ChevronLeft, ChevronRight, Shield, MessageCircle, X, Users } from 'lucide-react';
 
@@ -8,6 +9,15 @@ const Home = () => {
 
   return (
     <div className="min-h-screen">
+      <Helmet>
+        <title>FED:V | Ana Sayfa - Roleplay Topluluğu</title>
+        <meta name="description" content="FED:V - Los Santos'un en profesyonel roleplay topluluğu. Social ve Rebelation sunucularımızda 2000+ aktif oyuncu sizi bekliyor!" />
+        <meta property="og:title" content="FED:V | Ana Sayfa - Roleplay Topluluğu" />
+        <meta property="og:description" content="FED:V - Los Santos'un en profesyonel roleplay topluluğu. Social ve Rebelation sunucularımızda 2000+ aktif oyuncu sizi bekliyor!" />
+        <meta property="og:url" content="https://fedvhardlife-preview.preview.emergentagent.com/" />
+        <meta name="twitter:title" content="FED:V | Ana Sayfa - Roleplay Topluluğu" />
+        <meta name="twitter:description" content="FED:V - Los Santos'un en profesyonel roleplay topluluğu. Social ve Rebelation sunucularımızda 2000+ aktif oyuncu sizi bekliyor!" />
+      </Helmet>
 
       {/* Hero Banner - Modern Minimal */}
       <section className="relative pt-20 pb-12 px-4 min-h-[85vh] flex items-center overflow-hidden">

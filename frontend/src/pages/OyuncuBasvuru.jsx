@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { 
   User, Mail, MessageSquare, Calendar, Send, CheckCircle, 
   AlertCircle, ArrowLeft, Gamepad2, Users, Shield, 
@@ -132,6 +133,14 @@ const OyuncuBasvuru = () => {
 
   return (
     <div className="min-h-screen bg-black">
+      <Helmet>
+        <title>FED:V | Oyuncu Başvuru Formu</title>
+        <meta name="description" content="FED:V Oyuncu Başvuru Formu - Los Santos'un en profesyonel roleplay sunucusuna katılın. Başvurunuzu gönderin ve maceraya başlayın!" />
+        <meta property="og:title" content="FED:V | Oyuncu Başvuru Formu" />
+        <meta property="og:description" content="FED:V Oyuncu Başvuru Formu - Los Santos'un en profesyonel roleplay sunucusuna katılın. Başvurunuzu gönderin ve maceraya başlayın!" />
+        <meta property="og:url" content="https://fedvhardlife-preview.preview.emergentagent.com/oyuncu-basvuru" />
+      </Helmet>
+      
       <section className="relative pt-20 pb-12 px-4">
         {/* Background Image with Effects */}
         <div className="absolute inset-0">

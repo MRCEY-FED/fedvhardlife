@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { 
   ChevronLeft, X, ChevronRight, Image, Film, Play, Camera, Video,
   Skull, Eye, Lock, BookOpen, HelpCircle, Sparkles, PlayCircle,
@@ -1094,6 +1095,14 @@ const Topluluk = () => {
       )}
 
       <div className="max-w-7xl mx-auto">
+        <Helmet>
+          <title>FED:V | Topluluk - İpuçları, Etkinlikler & Eğitim</title>
+          <meta name="description" content="FED:V Topluluk - Los Santos University, Illegal İpuçları ve Etkinlik Takvimi. Roleplay deneyiminizi zenginleştirin!" />
+          <meta property="og:title" content="FED:V | Topluluk - İpuçları, Etkinlikler & Eğitim" />
+          <meta property="og:description" content="FED:V Topluluk - Los Santos University, Illegal İpuçları ve Etkinlik Takvimi. Roleplay deneyiminizi zenginleştirin!" />
+          <meta property="og:url" content="https://fedvhardlife-preview.preview.emergentagent.com/topluluk" />
+        </Helmet>
+        
         {/* Back Button - sadece içerik görüntülenirken göster */}
         {activeTab ? (
           <button 
