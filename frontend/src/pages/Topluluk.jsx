@@ -53,6 +53,20 @@ const illegalIpuclari = [
     baslik: "Los Santos Üniversitesi",
     aciklama: "Buranın nasıl kimyagerler çıkardığını unutma kütüphane ve kimya odası işini görür.",
     ipucu: "Sadece bir öğrenciymiş gibi işini gör gerisi sende."
+  },
+  {
+    id: 7,
+    resim: "/images/isletmeler/business5.jpg",
+    baslik: "Karanlık Sokaklar",
+    aciklama: "Gece yarısı bu sokaklarda dolaşan araçlar normal değil. Dikkatli olun.",
+    ipucu: "Gecenin sessizliğinde, araba sesleri her şeyi anlatır."
+  },
+  {
+    id: 8,
+    resim: "/images/evler/house2.jpg",
+    baslik: "Gizli Buluşma Noktası",
+    aciklama: "Bazı insanlar burada büyük işler çeviriyor. Güvenilir bağlantılar lazım.",
+    ipucu: "Liman yakınlarında, sessizlik altın değerindedir."
   }
 ];
 
@@ -619,6 +633,7 @@ const Topluluk = () => {
   const [selectedRehber, setSelectedRehber] = useState(null);
   const [selectedHaber, setSelectedHaber] = useState(null);
   const [selectedEtkinlik, setSelectedEtkinlik] = useState(null);
+  const [selectedIllegal, setSelectedIllegal] = useState(null);
   const [activeTab, setActiveTab] = useState(null);
   const [rehberKategori, setRehberKategori] = useState('all');
   const [rehberSearch, setRehberSearch] = useState('');
@@ -645,6 +660,9 @@ const Topluluk = () => {
 
   const openEtkinlikModal = (etkinlik) => setSelectedEtkinlik(etkinlik);
   const closeEtkinlikModal = () => setSelectedEtkinlik(null);
+
+  const openIllegalModal = (ipucu) => setSelectedIllegal(ipucu);
+  const closeIllegalModal = () => setSelectedIllegal(null);
 
   // Haber kategorileri
   const haberKategorileri = [...new Set(weazelHaberler.map(h => h.kategori))];
@@ -690,10 +708,13 @@ const Topluluk = () => {
       if (selectedEtkinlik !== null && e.key === 'Escape') {
         closeEtkinlikModal();
       }
+      if (selectedIllegal !== null && e.key === 'Escape') {
+        closeIllegalModal();
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedImage, selectedVideo, selectedRehber, selectedHaber, selectedEtkinlik]);
+  }, [selectedImage, selectedVideo, selectedRehber, selectedHaber, selectedEtkinlik, selectedIllegal]);
 
   return (
     <div className="min-h-screen pt-24 pb-16 px-4">
@@ -991,6 +1012,87 @@ const Topluluk = () => {
         </div>
       )}
 
+      {/* Illegal İpucu Detay Modal */}
+      {selectedIllegal !== null && (
+        <div className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto">
+          <button onClick={closeIllegalModal} className="absolute top-4 right-4 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white transition-colors z-10">
+            <X className="w-6 h-6" />
+          </button>
+          <div className="w-full max-w-4xl my-8">
+            {/* İpucu Resmi */}
+            <div className="relative h-96 rounded-t-3xl overflow-hidden">
+              <img 
+                src={selectedIllegal.resim} 
+                alt={selectedIllegal.baslik}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
+              
+              {/* Badges */}
+              <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
+                <div className="flex items-center gap-2 px-4 py-2 bg-red-500/80 backdrop-blur-sm rounded-full border border-red-400/50">
+                  <Skull className="w-4 h-4 text-white" />
+                  <span className="text-white text-xs font-bold">RİSKLİ</span>
+                </div>
+                <div className="flex items-center gap-2 px-4 py-2 bg-orange-500/80 backdrop-blur-sm rounded-full border border-orange-400/50">
+                  <Lock className="w-4 h-4 text-white" />
+                  <span className="text-white text-xs font-bold">GİZLİ</span>
+                </div>
+              </div>
+
+              <div className="absolute bottom-4 left-4 right-4">
+                <h2 className="text-white text-4xl font-black mb-2 drop-shadow-2xl">{selectedIllegal.baslik}</h2>
+              </div>
+            </div>
+            
+            {/* İpucu İçeriği */}
+            <div className="bg-gradient-to-br from-red-950/95 to-orange-950/95 rounded-b-3xl p-8 border-2 border-red-500/30 border-t-0">
+              {/* Detaylar */}
+              <div className="mb-8">
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="w-1 h-8 bg-gradient-to-b from-red-500 to-orange-500 rounded-full" />
+                  <h3 className="text-red-400 text-lg font-bold uppercase tracking-wider">Detaylı Bilgi</h3>
+                </div>
+                <p className="text-gray-300 text-lg leading-relaxed">
+                  {selectedIllegal.aciklama}
+                </p>
+              </div>
+
+              {/* Gizli İpucu Kutusu */}
+              <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-black/80 to-red-950/60 border-2 border-red-500/40 p-8 backdrop-blur-sm mb-6">
+                <div className="absolute inset-0 opacity-10">
+                  <div className="absolute inset-0" style={{backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '32px 32px'}} />
+                </div>
+                
+                <div className="relative flex items-start gap-6">
+                  <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-red-500 to-orange-500 rounded-2xl flex items-center justify-center shadow-2xl">
+                    <Skull className="w-8 h-8 text-white" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-3">
+                      <Lock className="w-5 h-5 text-red-400" />
+                      <p className="text-red-400 text-sm font-bold uppercase tracking-wider">Gizli İpucu</p>
+                    </div>
+                    <p className="text-orange-100 text-xl font-bold leading-relaxed">
+                      {selectedIllegal.ipucu}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Uyarı */}
+              <div className="flex items-center gap-4 px-6 py-4 bg-yellow-500/10 border border-yellow-500/30 rounded-2xl">
+                <AlertTriangle className="w-8 h-8 text-yellow-400 flex-shrink-0" />
+                <div>
+                  <p className="text-yellow-300 text-sm font-bold mb-1">⚠️ UYARI</p>
+                  <p className="text-gray-300 text-sm">Bu bilgi tamamen RP amaçlıdır. Dikkatli kullanın ve paylaşmayın.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       <div className="max-w-7xl mx-auto">
         {/* Back Button - sadece içerik görüntülenirken göster */}
         {activeTab ? (
@@ -1057,23 +1159,6 @@ const Topluluk = () => {
                 </div>
               </div>
             </div>
-          </div>
-        )}
-
-        {/* Header for Active Tab */}
-        {activeTab && (
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-violet-500 to-purple-600 rounded-2xl mb-6 shadow-lg shadow-violet-500/30">
-              <Sparkles className="w-10 h-10 text-white" />
-            </div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              <span className="bg-gradient-to-r from-violet-400 via-purple-400 to-fuchsia-400 bg-clip-text text-transparent">
-                FED:V Topluluk
-              </span>
-            </h1>
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-              {activeTab === 'university' ? oneCikanKategori.aciklama : kategoriler.find(k => k.id === activeTab)?.aciklama}
-            </p>
           </div>
         )}
 
@@ -1330,12 +1415,13 @@ const Topluluk = () => {
             </div>
 
             {/* İpucu Kartları - Premium Layout */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
               {illegalIpuclari.map((ipucu, index) => (
                 <div 
                   key={ipucu.id} 
                   data-testid={`illegal-ipucu-${ipucu.id}`}
-                  className="group relative bg-gradient-to-br from-red-950/50 to-orange-950/50 rounded-3xl overflow-hidden border border-red-500/30 hover:border-red-500/60 transition-all duration-700 hover:scale-[1.02] hover:shadow-2xl hover:shadow-red-500/30"
+                  onClick={() => openIllegalModal(ipucu)}
+                  className="group relative bg-gradient-to-br from-red-950/50 to-orange-950/50 rounded-3xl overflow-hidden border border-red-500/30 hover:border-red-500/60 transition-all duration-700 hover:scale-[1.05] hover:shadow-2xl hover:shadow-red-500/30 cursor-pointer"
                 >
                   {/* Background Pattern */}
                   <div className="absolute inset-0 opacity-5">
@@ -1343,22 +1429,22 @@ const Topluluk = () => {
                   </div>
 
                   {/* ID Badge */}
-                  <div className="absolute top-4 left-4 z-10">
-                    <div className="w-12 h-12 bg-gradient-to-br from-red-600 to-orange-600 rounded-2xl flex items-center justify-center shadow-xl border-2 border-red-400/30">
-                      <span className="text-white text-xl font-black">#{index + 1}</span>
+                  <div className="absolute top-3 left-3 z-10">
+                    <div className="w-10 h-10 bg-gradient-to-br from-red-600 to-orange-600 rounded-xl flex items-center justify-center shadow-xl border-2 border-red-400/30">
+                      <span className="text-white text-lg font-black">#{index + 1}</span>
                     </div>
                   </div>
 
                   {/* Risk Badge */}
-                  <div className="absolute top-4 right-4 z-10">
-                    <div className="flex items-center gap-2 px-3 py-1.5 bg-red-500/80 backdrop-blur-sm rounded-full border border-red-400/50 shadow-lg">
-                      <Skull className="w-4 h-4 text-white" />
-                      <span className="text-white text-xs font-bold">RİSKLİ</span>
+                  <div className="absolute top-3 right-3 z-10">
+                    <div className="flex items-center gap-1.5 px-2.5 py-1 bg-red-500/80 backdrop-blur-sm rounded-full border border-red-400/50 shadow-lg">
+                      <Skull className="w-3.5 h-3.5 text-white" />
+                      <span className="text-white text-xs font-bold">RİSK</span>
                     </div>
                   </div>
 
-                  {/* Image Section */}
-                  <div className="relative h-72 overflow-hidden">
+                  {/* Image Section - KÜÇÜLTÜLMÜŞ */}
+                  <div className="relative h-48 overflow-hidden">
                     <img 
                       src={ipucu.resim} 
                       alt={ipucu.baslik} 
@@ -1367,62 +1453,60 @@ const Topluluk = () => {
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
                     
                     {/* Bottom Title Overlay */}
-                    <div className="absolute bottom-0 left-0 right-0 p-6">
-                      <h3 className="text-white text-2xl md:text-3xl font-black mb-2 drop-shadow-2xl">
+                    <div className="absolute bottom-0 left-0 right-0 p-4">
+                      <h3 className="text-white text-xl font-black mb-1 drop-shadow-2xl line-clamp-1">
                         {ipucu.baslik}
                       </h3>
                     </div>
 
                     {/* Eye Icon - Floating */}
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-all duration-500">
-                      <div className="w-20 h-20 bg-red-500/80 backdrop-blur-sm rounded-full flex items-center justify-center shadow-2xl border-4 border-red-400/50">
-                        <Eye className="w-10 h-10 text-white" />
+                      <div className="w-16 h-16 bg-red-500/80 backdrop-blur-sm rounded-full flex items-center justify-center shadow-2xl border-4 border-red-400/50">
+                        <Eye className="w-8 h-8 text-white" />
                       </div>
                     </div>
                   </div>
 
-                  {/* Content Section */}
-                  <div className="relative p-6">
+                  {/* Content Section - KOMPAKT */}
+                  <div className="relative p-4">
                     {/* Description */}
-                    <div className="mb-6">
-                      <div className="flex items-center gap-2 mb-3">
-                        <div className="w-1 h-6 bg-gradient-to-b from-red-500 to-orange-500 rounded-full" />
-                        <h4 className="text-red-400 text-sm font-bold uppercase tracking-wider">Detaylar</h4>
-                      </div>
-                      <p className="text-gray-300 leading-relaxed text-base">
+                    <div className="mb-4">
+                      <p className="text-gray-300 leading-relaxed text-sm line-clamp-2">
                         {ipucu.aciklama}
                       </p>
                     </div>
 
-                    {/* İpucu Box */}
-                    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-black/80 to-red-950/50 border-2 border-red-500/30 p-5 backdrop-blur-sm">
-                      {/* Glow Effect */}
-                      <div className="absolute inset-0 bg-gradient-to-r from-red-500/10 via-orange-500/10 to-red-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                      
-                      <div className="relative flex items-start gap-4">
-                        <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-red-500 to-orange-500 rounded-xl flex items-center justify-center shadow-lg">
-                          <Skull className="w-5 h-5 text-white" />
+                    {/* İpucu Box - KÜÇÜLTÜLMÜŞ */}
+                    <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-black/80 to-red-950/50 border border-red-500/30 p-3 backdrop-blur-sm">
+                      <div className="relative flex items-start gap-3">
+                        <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-br from-red-500 to-orange-500 rounded-lg flex items-center justify-center shadow-lg">
+                          <Skull className="w-4 h-4 text-white" />
                         </div>
                         <div className="flex-1">
-                          <div className="flex items-center gap-2 mb-2">
-                            <Lock className="w-4 h-4 text-red-400" />
-                            <p className="text-red-400 text-xs font-bold uppercase tracking-wider">Gizli İpucu</p>
+                          <div className="flex items-center gap-1.5 mb-1">
+                            <Lock className="w-3 h-3 text-red-400" />
+                            <p className="text-red-400 text-xs font-bold uppercase tracking-wider">İpucu</p>
                           </div>
-                          <p className="text-orange-200 font-semibold leading-relaxed">
+                          <p className="text-orange-200 text-sm font-semibold leading-relaxed line-clamp-2">
                             {ipucu.ipucu}
                           </p>
                         </div>
                       </div>
+                    </div>
 
-                      {/* Animated Border */}
-                      <div className="absolute inset-0 rounded-2xl border border-red-500/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    {/* Click to expand hint */}
+                    <div className="mt-3 text-center">
+                      <span className="text-gray-500 text-xs flex items-center justify-center gap-1 group-hover:text-red-400 transition-colors">
+                        <Eye className="w-3 h-3" />
+                        Detayları Gör
+                      </span>
                     </div>
                   </div>
 
                   {/* Hover Glow */}
                   <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
-                    <div className="absolute top-0 right-0 w-96 h-96 bg-red-500/20 rounded-full blur-3xl" />
-                    <div className="absolute bottom-0 left-0 w-80 h-80 bg-orange-500/20 rounded-full blur-3xl" />
+                    <div className="absolute top-0 right-0 w-64 h-64 bg-red-500/20 rounded-full blur-3xl" />
+                    <div className="absolute bottom-0 left-0 w-56 h-56 bg-orange-500/20 rounded-full blur-3xl" />
                   </div>
                 </div>
               ))}
