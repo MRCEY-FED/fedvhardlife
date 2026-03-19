@@ -133,95 +133,100 @@ const OyuncuBasvuru = () => {
   return (
     <div className="min-h-screen bg-black">
       <section className="relative pt-20 pb-12 px-4">
-        <div className="absolute inset-0 bg-gradient-to-b from-green-900/10 via-black to-black" />
+        {/* Background Image with Effects */}
+        <div className="absolute inset-0">
+          <img 
+            src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2070"
+            alt="Background"
+            className="w-full h-full object-cover brightness-[0.15]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-purple-950/50 via-black/80 to-black" />
+          <div className="absolute inset-0 bg-gradient-to-r from-violet-950/30 via-transparent to-purple-950/30" />
+          {/* Animated Gradient Orbs */}
+          <div className="absolute top-20 left-10 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse" />
+          <div className="absolute bottom-20 right-10 w-80 h-80 bg-violet-500/10 rounded-full blur-3xl animate-pulse" style={{animationDelay: '1s'}} />
+        </div>
         
-        <div className="relative max-w-5xl mx-auto">
+        <div className="relative max-w-4xl mx-auto">
           {/* Header - Minimal */}
-          <Link to="/roster" className="inline-flex items-center gap-2 px-4 py-2 mb-6 bg-green-500/10 hover:bg-green-500/20 border border-green-500/20 rounded-xl text-green-400 font-medium transition-all">
+          <Link to="/roster" className="inline-flex items-center gap-2 px-3 py-2 mb-6 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 hover:border-purple-500/30 rounded-lg text-purple-300 font-medium transition-all text-sm backdrop-blur-sm">
             <ArrowLeft className="w-4 h-4" />
-            <span>Geri Dön</span>
+            <span>Geri</span>
           </Link>
 
-          {/* Title */}
+          {/* Title - Clean */}
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-12 h-12 mb-4 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl">
-              <Gamepad2 className="w-6 h-6 text-white" />
-            </div>
             <h1 className="text-3xl md:text-4xl font-bold mb-2">
-              <span className="bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-purple-400 via-violet-400 to-purple-400 bg-clip-text text-transparent">
                 Oyuncu Başvuru Formu
               </span>
             </h1>
-            <p className="text-gray-400 text-sm">Tüm alanları doldurarak başvurunuzu tamamlayın</p>
+            <p className="text-gray-500 text-sm">Tüm alanları doldurarak başvurunuzu tamamlayın</p>
           </div>
 
           {/* Success/Error Messages */}
           {submitStatus === 'success' && (
-            <div className="mb-8 bg-green-500/10 border border-green-500/30 rounded-xl p-4">
+            <div className="mb-6 bg-green-500/10 border border-green-500/20 rounded-xl p-4 backdrop-blur-sm">
               <div className="flex items-center gap-3">
-                <CheckCircle className="w-6 h-6 text-green-400" />
+                <CheckCircle className="w-5 h-5 text-green-400" />
                 <div>
-                  <h3 className="text-green-400 font-bold">Başarılı!</h3>
-                  <p className="text-gray-300 text-sm">Başvurunuz alındı. En kısa sürede değerlendirilecek.</p>
+                  <h3 className="text-green-400 font-bold text-sm">Başarılı!</h3>
+                  <p className="text-gray-400 text-xs">Başvurunuz alındı. En kısa sürede değerlendirilecek.</p>
                 </div>
               </div>
             </div>
           )}
 
           {submitStatus === 'error' && (
-            <div className="mb-8 bg-red-500/10 border border-red-500/30 rounded-xl p-4">
+            <div className="mb-6 bg-red-500/10 border border-red-500/20 rounded-xl p-4 backdrop-blur-sm">
               <div className="flex items-center gap-3">
-                <AlertCircle className="w-6 h-6 text-red-400" />
+                <AlertCircle className="w-5 h-5 text-red-400" />
                 <div>
-                  <h3 className="text-red-400 font-bold">Hata!</h3>
-                  <p className="text-gray-300 text-sm">Başvuru gönderilemedi. Lütfen tekrar deneyin.</p>
+                  <h3 className="text-red-400 font-bold text-sm">Hata!</h3>
+                  <p className="text-gray-400 text-xs">Başvuru gönderilemedi. Lütfen tekrar deneyin.</p>
                 </div>
               </div>
             </div>
           )}
 
-          {/* Single Page Form */}
-          <form onSubmit={handleSubmit} className="space-y-6">
+          {/* Single Page Form - Ultra Clean */}
+          <form onSubmit={handleSubmit} className="space-y-5">
             {/* Kişisel Bilgiler */}
-            <div className="bg-gray-900/50 border border-green-500/20 rounded-2xl p-6">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center">
-                  <User className="w-5 h-5 text-white" />
-                </div>
-                <h2 className="text-xl font-bold text-white">Kişisel Bilgiler</h2>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="bg-black/40 border border-purple-500/10 rounded-xl p-5 backdrop-blur-xl">
+              <h2 className="text-base font-bold text-purple-300 mb-4 flex items-center gap-2">
+                <User className="w-4 h-4" />
+                Kişisel Bilgiler
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-gray-300 text-sm mb-2">OOC / IC Adınız *</label>
-                  <input type="text" name="isim" value={formData.isim} onChange={handleChange} required placeholder="Eric Federico / Berat" className="w-full bg-black/40 border border-gray-700 rounded-xl py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20 transition-all" />
+                  <label className="block text-gray-400 text-xs mb-1.5">OOC / IC Adınız *</label>
+                  <input type="text" name="isim" value={formData.isim} onChange={handleChange} required placeholder="Eric Federico / Berat" className="w-full bg-black/50 border border-gray-800 hover:border-purple-500/30 rounded-lg py-2.5 px-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/30 transition-all" />
                 </div>
                 <div>
-                  <label className="block text-gray-300 text-sm mb-2">Discord ID *</label>
-                  <input type="text" name="discordId" value={formData.discordId} onChange={handleChange} required placeholder="1372292741370875998" className="w-full bg-black/40 border border-gray-700 rounded-xl py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20 transition-all" />
+                  <label className="block text-gray-400 text-xs mb-1.5">Discord ID *</label>
+                  <input type="text" name="discordId" value={formData.discordId} onChange={handleChange} required placeholder="1372292741370875998" className="w-full bg-black/50 border border-gray-800 hover:border-purple-500/30 rounded-lg py-2.5 px-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/30 transition-all" />
                 </div>
                 <div>
-                  <label className="block text-gray-300 text-sm mb-2">E-posta *</label>
-                  <input type="email" name="email" value={formData.email} onChange={handleChange} required placeholder="ornek@email.com" className="w-full bg-black/40 border border-gray-700 rounded-xl py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20 transition-all" />
+                  <label className="block text-gray-400 text-xs mb-1.5">E-posta *</label>
+                  <input type="email" name="email" value={formData.email} onChange={handleChange} required placeholder="ornek@email.com" className="w-full bg-black/50 border border-gray-800 hover:border-purple-500/30 rounded-lg py-2.5 px-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/30 transition-all" />
                 </div>
                 <div>
-                  <label className="block text-gray-300 text-sm mb-2">Yaşınız *</label>
-                  <input type="number" name="yas" value={formData.yas} onChange={handleChange} required min="13" max="99" className="w-full bg-black/40 border border-gray-700 rounded-xl py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20 transition-all" />
+                  <label className="block text-gray-400 text-xs mb-1.5">Yaşınız *</label>
+                  <input type="number" name="yas" value={formData.yas} onChange={handleChange} required min="13" max="99" className="w-full bg-black/50 border border-gray-800 hover:border-purple-500/30 rounded-lg py-2.5 px-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/30 transition-all" />
                 </div>
               </div>
             </div>
 
             {/* RP Deneyimi */}
-            <div className="bg-gray-900/50 border border-emerald-500/20 rounded-2xl p-6">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center">
-                  <Award className="w-5 h-5 text-white" />
-                </div>
-                <h2 className="text-xl font-bold text-white">Roleplay Deneyimi</h2>
-              </div>
-              <div className="space-y-4">
+            <div className="bg-black/40 border border-purple-500/10 rounded-xl p-5 backdrop-blur-xl">
+              <h2 className="text-base font-bold text-purple-300 mb-4 flex items-center gap-2">
+                <Award className="w-4 h-4" />
+                Roleplay Deneyimi
+              </h2>
+              <div className="space-y-3">
                 <div>
-                  <label className="block text-gray-300 text-sm mb-2">RP Deneyiminiz *</label>
-                  <select name="rpDeneyim" value={formData.rpDeneyim} onChange={handleChange} required className="w-full bg-black/40 border border-gray-700 rounded-xl py-3 px-4 text-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all">
+                  <label className="block text-gray-400 text-xs mb-1.5">RP Deneyiminiz *</label>
+                  <select name="rpDeneyim" value={formData.rpDeneyim} onChange={handleChange} required className="w-full bg-black/50 border border-gray-800 hover:border-purple-500/30 rounded-lg py-2.5 px-3 text-white text-sm focus:outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/30 transition-all">
                     <option value="">Seçiniz</option>
                     <option value="yeni">🌱 Yeniyim (0-6 ay)</option>
                     <option value="orta">📈 Orta Seviye (6 ay - 2 yıl)</option>
@@ -230,54 +235,50 @@ const OyuncuBasvuru = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-gray-300 text-sm mb-2">Önceki RP Sunucuları</label>
-                  <textarea name="oncekiSunucular" value={formData.oncekiSunucular} onChange={handleChange} rows={2} placeholder="Daha önce oynadığınız sunucular..." className="w-full bg-black/40 border border-gray-700 rounded-xl py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all resize-none" />
+                  <label className="block text-gray-400 text-xs mb-1.5">Önceki RP Sunucuları</label>
+                  <textarea name="oncekiSunucular" value={formData.oncekiSunucular} onChange={handleChange} rows={2} placeholder="Daha önce oynadığınız sunucular..." className="w-full bg-black/50 border border-gray-800 hover:border-purple-500/30 rounded-lg py-2.5 px-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/30 transition-all resize-none" />
                 </div>
                 <div>
-                  <label className="block text-gray-300 text-sm mb-2">Karakter Hikayeniz *</label>
-                  <textarea name="karakterHikayesi" value={formData.karakterHikayesi} onChange={handleChange} required rows={4} placeholder="Karakterinizin geçmişi, kişiliği, hedefleri..." className="w-full bg-black/40 border border-gray-700 rounded-xl py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all resize-none" />
-                  <p className="text-gray-500 text-xs mt-1">{formData.karakterHikayesi.length} karakter</p>
+                  <label className="block text-gray-400 text-xs mb-1.5">Karakter Hikayeniz *</label>
+                  <textarea name="karakterHikayesi" value={formData.karakterHikayesi} onChange={handleChange} required rows={3} placeholder="Karakterinizin geçmişi, kişiliği, hedefleri..." className="w-full bg-black/50 border border-gray-800 hover:border-purple-500/30 rounded-lg py-2.5 px-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/30 transition-all resize-none" />
+                  <p className="text-gray-600 text-xs mt-1">{formData.karakterHikayesi.length} karakter</p>
                 </div>
               </div>
             </div>
 
             {/* RP Soruları */}
-            <div className="bg-gray-900/50 border border-purple-500/20 rounded-2xl p-6">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center">
-                  <HelpCircle className="w-5 h-5 text-white" />
-                </div>
-                <h2 className="text-xl font-bold text-white">Roleplay Soruları</h2>
-              </div>
-              <div className="space-y-4">
+            <div className="bg-black/40 border border-purple-500/10 rounded-xl p-5 backdrop-blur-xl">
+              <h2 className="text-base font-bold text-purple-300 mb-4 flex items-center gap-2">
+                <HelpCircle className="w-4 h-4" />
+                Roleplay Soruları
+              </h2>
+              <div className="space-y-3">
                 {rolSorulari.map((soru, index) => (
                   <div key={soru.key}>
-                    <label className="block text-gray-300 text-sm mb-2">
+                    <label className="block text-gray-400 text-xs mb-1.5">
                       {index + 1}. {soru.title} *
                     </label>
-                    <p className="text-gray-400 text-xs mb-2">{soru.question}</p>
-                    <textarea name={soru.key} value={formData[soru.key]} onChange={handleChange} required rows={3} placeholder="Cevabınızı buraya yazın..." className="w-full bg-black/40 border border-gray-700 rounded-xl py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all resize-none" />
+                    <p className="text-gray-500 text-xs mb-1.5">{soru.question}</p>
+                    <textarea name={soru.key} value={formData[soru.key]} onChange={handleChange} required rows={2} placeholder="Cevabınızı buraya yazın..." className="w-full bg-black/50 border border-gray-800 hover:border-purple-500/30 rounded-lg py-2.5 px-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/30 transition-all resize-none" />
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Motivasyon */}
-            <div className="bg-gray-900/50 border border-teal-500/20 rounded-2xl p-6">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-gradient-to-br from-teal-500 to-cyan-600 rounded-xl flex items-center justify-center">
-                  <Target className="w-5 h-5 text-white" />
-                </div>
-                <h2 className="text-xl font-bold text-white">Motivasyon & Uygunluk</h2>
-              </div>
-              <div className="space-y-4">
+            <div className="bg-black/40 border border-purple-500/10 rounded-xl p-5 backdrop-blur-xl">
+              <h2 className="text-base font-bold text-purple-300 mb-4 flex items-center gap-2">
+                <Target className="w-4 h-4" />
+                Motivasyon & Uygunluk
+              </h2>
+              <div className="space-y-3">
                 <div>
-                  <label className="block text-gray-300 text-sm mb-2">Neden FED:V? *</label>
-                  <textarea name="neden" value={formData.neden} onChange={handleChange} required rows={3} placeholder="FED:V'yi neden tercih ediyorsunuz?" className="w-full bg-black/40 border border-gray-700 rounded-xl py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 transition-all resize-none" />
+                  <label className="block text-gray-400 text-xs mb-1.5">Neden FED:V? *</label>
+                  <textarea name="neden" value={formData.neden} onChange={handleChange} required rows={2} placeholder="FED:V'yi neden tercih ediyorsunuz?" className="w-full bg-black/50 border border-gray-800 hover:border-purple-500/30 rounded-lg py-2.5 px-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/30 transition-all resize-none" />
                 </div>
                 <div>
-                  <label className="block text-gray-300 text-sm mb-2">Oyun Uygunluğunuz *</label>
-                  <select name="uygunluk" value={formData.uygunluk} onChange={handleChange} required className="w-full bg-black/40 border border-gray-700 rounded-xl py-3 px-4 text-white focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 transition-all">
+                  <label className="block text-gray-400 text-xs mb-1.5">Oyun Uygunluğunuz *</label>
+                  <select name="uygunluk" value={formData.uygunluk} onChange={handleChange} required className="w-full bg-black/50 border border-gray-800 hover:border-purple-500/30 rounded-lg py-2.5 px-3 text-white text-sm focus:outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/30 transition-all">
                     <option value="">Seçiniz</option>
                     <option value="az">⏰ 1-5 saat/hafta</option>
                     <option value="orta">⏰ 5-15 saat/hafta</option>
@@ -285,9 +286,9 @@ const OyuncuBasvuru = () => {
                     <option value="fulltime">⏰ 30+ saat/hafta</option>
                   </select>
                 </div>
-                <div className="flex items-start gap-3 p-4 bg-amber-500/10 border border-amber-500/30 rounded-xl">
-                  <input type="checkbox" name="kurallarKabul" checked={formData.kurallarKabul} onChange={handleChange} required className="mt-1 w-4 h-4 rounded border-gray-700 text-green-500 focus:ring-2 focus:ring-green-500/20" />
-                  <label className="text-gray-300 text-sm">
+                <div className="flex items-start gap-2 p-3 bg-purple-500/5 border border-purple-500/20 rounded-lg">
+                  <input type="checkbox" name="kurallarKabul" checked={formData.kurallarKabul} onChange={handleChange} required className="mt-0.5 w-4 h-4 rounded border-gray-700 text-purple-500 focus:ring-1 focus:ring-purple-500/30" />
+                  <label className="text-gray-400 text-xs">
                     Sunucu kurallarını okudum ve kabul ediyorum. *
                   </label>
                 </div>
@@ -295,16 +296,16 @@ const OyuncuBasvuru = () => {
             </div>
 
             {/* Submit Button */}
-            <div className="flex justify-center">
-              <button type="submit" disabled={isSubmitting} className="flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 disabled:from-gray-600 disabled:to-gray-700 rounded-xl text-white font-bold shadow-xl transition-all duration-300 disabled:cursor-not-allowed">
+            <div className="flex justify-center pt-2">
+              <button type="submit" disabled={isSubmitting} className="flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 disabled:from-gray-600 disabled:to-gray-700 rounded-lg text-white text-sm font-bold shadow-lg shadow-purple-500/30 hover:shadow-purple-500/50 transition-all duration-300 disabled:cursor-not-allowed">
                 {isSubmitting ? (
                   <>
-                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                     <span>Gönderiliyor...</span>
                   </>
                 ) : (
                   <>
-                    <Send className="w-5 h-5" />
+                    <Send className="w-4 h-4" />
                     <span>Başvuruyu Gönder</span>
                   </>
                 )}
