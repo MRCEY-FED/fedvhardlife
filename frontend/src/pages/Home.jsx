@@ -1,42 +1,16 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { journeyData, galleryImages, videos, adminTeam, faqData } from '../mockData';
+import { journeyData, galleryImages, adminTeam, faqData } from '../mockData';
 import { Youtube, Twitter, ChevronLeft, ChevronRight, Shield, MessageCircle, X, Users } from 'lucide-react';
-import VideoModal from '../components/VideoModal';
 
 const Home = () => {
-  const [selectedVideo, setSelectedVideo] = useState(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const [showCookieNotice, setShowCookieNotice] = useState(true);
-
-  const openVideoModal = (index) => {
-    setSelectedVideo(index);
-    setIsModalOpen(true);
-  };
-
-  const closeVideoModal = () => {
-    setIsModalOpen(false);
-  };
-
-  const nextVideo = () => {
-    setSelectedVideo((prev) => (prev + 1) % videos.length);
-  };
-
-  const prevVideo = () => {
-    setSelectedVideo((prev) => (prev - 1 + videos.length) % videos.length);
-  };
 
   return (
     <div className="min-h-screen">
-      {/* Video Modal */}
-      <VideoModal 
-        video={selectedVideo !== null ? videos[selectedVideo] : null}
-        isOpen={isModalOpen}
-        onClose={closeVideoModal}
-      />
 
-      {/* Hero Banner - Server Selection */}
-      <section className="relative pt-24 pb-16 px-4 min-h-screen flex items-center overflow-hidden">
+      {/* Hero Banner - Modern Minimal */}
+      <section className="relative pt-20 pb-12 px-4 min-h-[85vh] flex items-center overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0">
           <img
@@ -44,85 +18,139 @@ const Home = () => {
             alt="Los Santos - GTA V"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-black/50" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-black" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-black/60" />
+          {/* Animated Grid Pattern */}
+          <div className="absolute inset-0 opacity-10" style={{backgroundImage: 'linear-gradient(rgba(139, 92, 246, 0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(139, 92, 246, 0.3) 1px, transparent 1px)', backgroundSize: '80px 80px'}} />
         </div>
 
-        <div className="relative max-w-6xl mx-auto w-full">
-          {/* Section Header */}
-          <div className="text-center mb-16">
+        <div className="relative max-w-7xl mx-auto w-full">
+          {/* Modern Header */}
+          <div className="text-center mb-12">
             {/* Logo */}
-            <div className="mb-8 flex justify-center">
-              <img 
-                src="https://customer-assets.emergentagent.com/job_roleplay-community/artifacts/33eo1rkm_fedV-Logo4tra.png" 
-                alt="FED:V Logo" 
-                className="h-32 md:h-48 w-auto object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-300"
-              />
+            <div className="mb-6 flex justify-center">
+              <div className="relative group">
+                <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-violet-500 rounded-3xl blur-3xl opacity-40 group-hover:opacity-60 transition-opacity duration-500" />
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_roleplay-community/artifacts/33eo1rkm_fedV-Logo4tra.png" 
+                  alt="FED:V Logo" 
+                  className="relative h-24 md:h-32 w-auto object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500"
+                />
+              </div>
             </div>
 
-            {/* Subtitle */}
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-8 drop-shadow-2xl">
+            {/* Title */}
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 drop-shadow-2xl">
               Hangi roleplay evrenimize katılmak istersin?
             </h2>
 
-            {/* Divider Line */}
-            <div className="h-px w-48 mx-auto bg-gradient-to-r from-transparent via-purple-400 to-transparent mb-6"></div>
-            
-            {/* Info Text - Styled Banner */}
-            <div className="max-w-2xl mx-auto px-4">
-              <div className="relative bg-gradient-to-r from-purple-500/10 via-violet-500/15 to-purple-500/10 backdrop-blur-sm border border-purple-500/30 rounded-2xl px-6 py-4 shadow-lg shadow-purple-500/10">
-                {/* Decorative elements */}
-                <div className="absolute -left-1 top-1/2 -translate-y-1/2 w-2 h-12 bg-gradient-to-b from-purple-400 to-violet-500 rounded-full" />
-                <p className="text-gray-200 text-sm md:text-base leading-relaxed font-medium text-center">
+            {/* Info Banner - Compact */}
+            <div className="max-w-xl mx-auto px-4 mb-8">
+              <div className="relative bg-gradient-to-r from-purple-500/10 via-violet-500/15 to-purple-500/10 backdrop-blur-xl border border-purple-500/30 rounded-xl px-4 py-3 shadow-xl">
+                <p className="text-gray-300 text-sm md:text-base leading-relaxed font-medium text-center">
                   FED:V projesi sunucularımızda almış olduğunuz yasaklar 
-                  <span className="text-purple-400 font-semibold"> her sunucumuz </span> 
+                  <span className="text-purple-400 font-bold"> her sunucumuz </span> 
                   için geçerlidir.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Server Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Social Server Card */}
-            <Link to="/roster" className="group relative h-96 rounded-2xl overflow-hidden shadow-2xl shadow-purple-500/30 border-2 border-purple-500/40 hover:scale-105 transition-transform duration-500 backdrop-blur-sm bg-black/20">
+          {/* Server Cards - Modern Compact */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+            {/* Social Server Card - MODERN */}
+            <Link to="/roster" className="group relative h-80 rounded-3xl overflow-hidden shadow-2xl hover:shadow-purple-500/50 border border-purple-500/30 hover:border-purple-500/60 hover:scale-[1.03] transition-all duration-700 backdrop-blur-sm">
               <img
                 src="/images/araclar/social.png"
                 alt="FED:V Social"
-                className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 brightness-75 group-hover:brightness-90 transition-all duration-1000"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
               
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-8">
-                <h3 className="text-5xl font-bold text-white mb-4 group-hover:scale-110 transition-transform duration-300 drop-shadow-2xl">
+              {/* Animated Glow */}
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+                <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-purple-500/30 to-transparent" />
+              </div>
+              
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6">
+                {/* Badge */}
+                <div className="mb-4 px-4 py-1.5 bg-purple-500/20 border border-purple-400/50 rounded-full backdrop-blur-sm">
+                  <span className="text-purple-300 text-xs font-bold uppercase tracking-wider">Social RP</span>
+                </div>
+
+                <h3 className="text-4xl md:text-5xl font-black text-white mb-3 group-hover:scale-105 transition-transform duration-500 drop-shadow-2xl">
                   FED:V Social
                 </h3>
-                <p className="text-gray-200 mb-6 text-xl drop-shadow-lg">Sosyal yaşam, eğlence ve roleplay deneyimi</p>
-                <button className="px-10 py-4 bg-gradient-to-r from-purple-500 to-violet-500 hover:from-purple-600 hover:to-violet-600 text-white font-bold text-lg rounded-xl transition-all duration-300 shadow-2xl shadow-purple-500/50 group-hover:shadow-purple-500/80 transform group-hover:scale-110">
-                  Sunucuya Katıl
+                <p className="text-gray-300 mb-6 text-base md:text-lg drop-shadow-lg max-w-md">
+                  Sosyal yaşam, eğlence ve roleplay deneyimi
+                </p>
+                
+                <button className="flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 text-white font-bold rounded-2xl transition-all duration-300 shadow-2xl shadow-purple-500/50 group-hover:shadow-purple-500/80 transform group-hover:scale-110">
+                  <span>Sunucuya Katıl</span>
+                  <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
                 </button>
               </div>
+
+              {/* Corner Accent */}
+              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-purple-500/20 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
             </Link>
 
-            {/* Rebelation Server Card */}
-            <Link to="/careers" className="group relative h-96 rounded-2xl overflow-hidden shadow-2xl shadow-red-500/30 border-2 border-red-500/40 hover:scale-105 transition-transform duration-500 backdrop-blur-sm bg-black/20">
+            {/* Rebelation Server Card - MODERN */}
+            <Link to="/careers" className="group relative h-80 rounded-3xl overflow-hidden shadow-2xl hover:shadow-red-500/50 border border-red-500/30 hover:border-red-500/60 hover:scale-[1.03] transition-all duration-700 backdrop-blur-sm">
               <img
                 src="https://images.unsplash.com/photo-1759167625075-ee6173d53f8f"
                 alt="FED:V Rebelation"
-                className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 brightness-75 group-hover:brightness-90 transition-all duration-1000"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
               
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-8">
-                <h3 className="text-5xl font-bold text-white mb-4 group-hover:scale-110 transition-transform duration-300 drop-shadow-2xl">
+              {/* Animated Glow */}
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+                <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-red-500/30 to-transparent" />
+              </div>
+              
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6">
+                {/* Badge */}
+                <div className="mb-4 px-4 py-1.5 bg-red-500/20 border border-red-400/50 rounded-full backdrop-blur-sm">
+                  <span className="text-red-300 text-xs font-bold uppercase tracking-wider">Action RP</span>
+                </div>
+
+                <h3 className="text-4xl md:text-5xl font-black text-white mb-3 group-hover:scale-105 transition-transform duration-500 drop-shadow-2xl">
                   FED:V Rebelation
                 </h3>
-                <p className="text-gray-200 mb-6 text-xl drop-shadow-lg">Aksiyon, savaş ve mücadele dolu bir dünya</p>
-                <button className="px-10 py-4 bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600 text-white font-bold text-lg rounded-xl transition-all duration-300 shadow-2xl shadow-red-500/50 group-hover:shadow-red-500/80 transform group-hover:scale-110">
-                  Sunucuya Katıl
+                <p className="text-gray-300 mb-6 text-base md:text-lg drop-shadow-lg max-w-md">
+                  Aksiyon, savaş ve mücadele dolu bir dünya
+                </p>
+                
+                <button className="flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-500 hover:to-orange-500 text-white font-bold rounded-2xl transition-all duration-300 shadow-2xl shadow-red-500/50 group-hover:shadow-red-500/80 transform group-hover:scale-110">
+                  <span>Sunucuya Katıl</span>
+                  <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
                 </button>
               </div>
+
+              {/* Corner Accent */}
+              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-red-500/20 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
             </Link>
+          </div>
+
+          {/* Quick Stats - NEW */}
+          <div className="grid grid-cols-3 gap-4 max-w-3xl mx-auto mt-12">
+            <div className="text-center px-4 py-3 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10">
+              <p className="text-3xl font-black bg-gradient-to-r from-purple-400 to-violet-400 bg-clip-text text-transparent">2K+</p>
+              <p className="text-gray-400 text-xs mt-1">Aktif Oyuncu</p>
+            </div>
+            <div className="text-center px-4 py-3 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10">
+              <p className="text-3xl font-black bg-gradient-to-r from-purple-400 to-violet-400 bg-clip-text text-transparent">24/7</p>
+              <p className="text-gray-400 text-xs mt-1">Online Sunucu</p>
+            </div>
+            <div className="text-center px-4 py-3 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10">
+              <p className="text-3xl font-black bg-gradient-to-r from-purple-400 to-violet-400 bg-clip-text text-transparent">100+</p>
+              <p className="text-gray-400 text-xs mt-1">Özel İçerik</p>
+            </div>
           </div>
         </div>
       </section>
@@ -269,60 +297,6 @@ const Home = () => {
                       <div className="absolute top-0 right-0 h-full w-[2px] bg-gradient-to-b from-purple-400 to-transparent" />
                     </div>
                   </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Video Gallery Section - Oyundan Kesitler */}
-      <section className="py-16 px-4 bg-black/30">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-6">
-            <span className="bg-gradient-to-r from-purple-400 to-violet-400 bg-clip-text text-transparent">
-              OYUNDAN KESİTLER
-            </span>
-          </h2>
-          <p className="text-gray-400 text-center text-lg mb-12">
-            En son videolarımızı ve canlı yayın kayıtlarımızı izleyin
-          </p>
-
-          {/* Video Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {videos.map((video, index) => (
-              <div
-                key={video.id}
-                className="group bg-gradient-to-br from-purple-500/10 to-violet-500/10 backdrop-blur-sm border border-purple-500/30 rounded-xl overflow-hidden hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/20 transition-all duration-300 cursor-pointer"
-                onClick={() => openVideoModal(index)}
-              >
-                {/* Video Thumbnail */}
-                <div className="relative aspect-video">
-                  <img
-                    src={`https://img.youtube.com/vi/${video.videoId}/mqdefault.jpg`}
-                    alt={video.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                  
-                  {/* Play Button Overlay */}
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center shadow-lg shadow-purple-500/50 transform group-hover:scale-110 transition-transform">
-                      <svg className="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z"/>
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Video Info */}
-                <div className="p-4">
-                  <h3 className="text-white text-lg font-bold mb-2 group-hover:text-purple-400 transition-colors">
-                    {video.title}
-                  </h3>
-                  <p className="text-gray-400 text-sm leading-relaxed">
-                    {video.description}
-                  </p>
                 </div>
               </div>
             ))}
